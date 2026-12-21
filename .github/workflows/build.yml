@@ -1,0 +1,30 @@
+
+name: Build PromptBox for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile PromptBox
+        run: |
+          cl /nologo /std:c++17 /EHsc /DUNICODE /D_UNICODE /O2 source.cpp /link /SUBSYSTEM:WINDOWS /OUT:PromptBox.exe user32.lib gdi32.lib comdlg32.lib
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PromptBox-Windows
+          path: PromptBox.exe
