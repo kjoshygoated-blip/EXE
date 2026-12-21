@@ -1,7 +1,4 @@
 
-#define UNICODE
-#define _UNICODE
-
 #include <windows.h>
 #include <gdiplus.h>
 #include <commdlg.h>
@@ -31,8 +28,8 @@ int openMenu = 0;
 HWND hwnd;
 ULONG_PTR gdiplusToken;
 
-Color C(BYTE r, BYTE g, BYTE b) {
-    return Color(255, r, g, b);
+Color C(BYTE r, BYTE g, BYTE b, BYTE a = 255) {
+    return Color(a, r, g, b);
 }
 
 void RoundRect(Graphics& g, float x, float y,
